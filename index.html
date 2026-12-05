@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>静电感应 · 接地与手触摸</title>
+<style>
+:root{--ink:#18323e;--muted:#546b78;--teal:#087b7d;--blue:#326cce;--red:#c4524c;--line:#dce6e9;--bg:#f3f7f8}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--bg);font:15px/1.55 system-ui,"Microsoft YaHei",sans-serif}button,input{font:inherit}main{height:100dvh;max-width:1600px;margin:auto;padding:20px 26px 14px;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;gap:14px}header{display:flex;align-items:center;justify-content:space-between;gap:16px}h1{font-size:27px;letter-spacing:-.03em;margin:0}header p{font-size:13px;margin:3px 0 0;color:var(--muted)}.kicker{font-size:11px;color:var(--teal);font-weight:700;letter-spacing:.15em;margin-bottom:3px}.tag{border:1px solid var(--line);border-radius:20px;padding:5px 12px;color:var(--muted);white-space:nowrap;font-size:12px}.controls{display:flex;gap:24px;align-items:center;background:white;border:1px solid var(--line);border-radius:12px;padding:11px 15px}fieldset{border:0;padding:0;margin:0;min-width:0;display:flex;gap:7px;align-items:center;flex-wrap:wrap}legend{float:left;font-size:13px;font-weight:650;padding:0;margin-right:12px}.choice{display:flex;gap:5px;align-items:center;border:1px solid transparent;border-radius:7px;padding:6px 8px;white-space:nowrap;font-size:13px;cursor:pointer}.choice:has(input:checked){background:#e8f4f2;border-color:#9bc9c4;color:#086b6c}.choice input{accent-color:var(--teal);margin:0;width:14px;height:14px}.controls fieldset:last-of-type{flex:1}.btn{background:white;color:var(--ink);border:1px solid #cbdadd;border-radius:7px;padding:7px 13px;white-space:nowrap;cursor:pointer}.btn:hover{background:#eef6f6}:focus-visible{outline:3px solid #5bb8c2;outline-offset:3px}.work{min-height:0;display:grid;grid-template-columns:minmax(0,1.7fr) minmax(350px,1fr);gap:16px}.experiment,.reason{background:white;border:1px solid var(--line);border-radius:14px;min-height:0}.experiment{display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden}.section-head{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:13px 18px;border-bottom:1px solid var(--line)}h2{font-size:18px;margin:0}.status{color:var(--teal);font-size:12px}.canvas-wrap{min-height:0;position:relative}canvas{width:100%;height:100%;display:block}.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--muted)}.legend span{display:flex;align-items:center;gap:6px}.dot{width:13px;height:13px;border-radius:50%;background:var(--red);color:white;font-size:11px;display:inline-grid;place-items:center;font-style:normal;line-height:13px}.dot.blue{background:var(--blue)}.under{padding:10px 17px 12px;border-top:1px solid var(--line)}.counter-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:8px}.counter{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--muted)}.counter strong{color:var(--ink);font-size:15px;white-space:nowrap}.counter em{font-style:normal;font-weight:650;margin-left:auto}.netnegative{color:var(--blue)}.netpositive{color:var(--red)}.netneutral{color:var(--muted)}.reason{padding:15px 19px;display:flex;flex-direction:column;gap:9px}.reason h2{margin-bottom:1px}.module{border-top:1px solid var(--line);padding-top:9px}.module h3{font-size:15px;margin:0 0 3px;display:flex;align-items:center;gap:7px}.module h3 span{font-size:10px;color:#6e8d95;letter-spacing:.06em}.module p{font-size:13px;margin:0;line-height:1.65}.condition{color:var(--teal);font-weight:650}.warning{background:#fff8eb;border-radius:8px;padding:10px 12px;color:#755424}.warning h3{color:#755424}.result{display:grid;grid-template-columns:1fr 1fr;gap:8px}.result div{background:#f3f7f8;padding:7px 10px;border-radius:7px;font-size:12px}.result strong{display:block;font-size:17px}.result small{font-size:11px;color:var(--muted)}.history{font-size:11px!important;color:var(--muted);margin-top:5px!important}.bottom{border-top:1px solid var(--line);padding-top:11px;display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center}.conclusion{font-size:14px;line-height:1.5}.conclusion b{color:var(--teal)}.model-note{font-size:11px;color:var(--muted);max-width:360px}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+@media(min-width:1450px){.reason{gap:14px;padding:20px 24px}.module p{font-size:15px}.module h3{font-size:17px}.result strong{font-size:20px}.choice{font-size:14px}.reason h2{font-size:21px}}@media(max-height:740px) and (min-width:1001px){main{padding:12px 20px 10px;gap:10px}h1{font-size:24px}header p{display:none}.reason{padding:11px 16px;gap:6px}.module{padding-top:6px}.module p{font-size:12px;line-height:1.5}.module h3{font-size:14px}.section-head{padding:9px 15px}.warning{padding:7px 10px}.result strong{font-size:16px}.controls{padding:7px 12px}.under{padding:7px 13px}.bottom{padding-top:8px}}
+@media(max-width:1150px){.controls{gap:10px;flex-wrap:wrap}.controls fieldset:last-of-type{flex:1}.choice{padding:4px 6px}.work{grid-template-columns:minmax(0,1.5fr) minmax(320px,1fr)}.counter{flex-wrap:wrap;gap:3px 8px}.counter em{margin:0}.model-note{max-width:260px}.reason{padding:13px;gap:8px}}
+@media(max-width:1000px){main{height:auto;min-height:100dvh;padding:18px 14px;grid-template-rows:auto auto auto auto}.work{grid-template-columns:1fr}.canvas-wrap{height:380px}.controls{align-items:flex-start}.controls fieldset{width:100%;flex:none!important}.controls .btn{margin-left:auto}.reason{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:18px}.reason h2{grid-column:1/-1}.bottom{grid-template-columns:1fr}.model-note{max-width:none}.counter{flex-wrap:nowrap}.tag{display:none}}@media(max-width:560px){h1{font-size:23px}.reason{grid-template-columns:1fr}.reason h2{grid-column:auto}.canvas-wrap{height:330px}.counter-row{gap:7px}.counter{display:block}.counter strong,.counter em{display:block}.counter em{margin-top:2px}.section-head{padding:10px 12px}.status{font-size:11px}.legend{gap:8px}.controls{padding:10px;gap:9px}.choice{font-size:12px}legend{font-size:12px;margin-right:6px}.model-note{font-size:10px}}
+/* 常见教学屏幕优先保证推理完整可见；小屏设备再改为纵向布局。 */
+.module h3 #resultTitle{font-size:inherit;color:inherit;letter-spacing:normal}
+@media(min-width:1001px) and (max-width:1449px){.reason{padding:12px 16px;gap:6px}.module{padding-top:7px}.module h3{font-size:15px;line-height:1.35}.module p{font-size:12.5px;line-height:1.5}.warning{padding:8px 10px}.history{margin-top:4px!important}.result div{padding:6px 9px}.result strong{font-size:17px}.result small{font-size:10.5px}}
+@media(min-width:1001px) and (max-height:740px){.reason{gap:4px}.module{padding-top:5px}.module p{font-size:12px}.result div{padding:5px 8px}.result strong{font-size:16px}}
+/* 仅放大 A、B 电荷数量读数，保留原有双列区域与页面结构。 */
+#countA,#countB{display:inline-block;min-width:7.5ch;padding:6px 10px;border-radius:6px;background:#f1f6f8;color:var(--ink);font-size:24px;font-weight:700;line-height:1.25;font-variant-numeric:tabular-nums;text-align:center;white-space:nowrap}
+@media(max-width:560px){#countA,#countB{min-width:0;padding:5px 7px;font-size:20px}}
+/* 投影排版：A/B 各自成卡，内部始终按标签、数量、净电荷排列。 */
+.counter-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-bottom:8px}
+.counter{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3px;min-width:0;padding:8px 12px;border:1px solid var(--line);border-radius:9px;background:#f8fbfc}
+.counter strong{font-size:16px;line-height:1.3}
+.counter em{margin:0;font-size:17px;line-height:1.35;font-variant-numeric:tabular-nums}
+#countA,#countB{min-width:0;padding:1px 6px;background:transparent;font-size:23px;line-height:1.3}
+.reason{padding:17px 20px;gap:7px}
+.reason h2{font-size:20px;line-height:1.3;margin:0}
+.reason .module{padding-top:8px}
+.reason .module h3{font-size:17px;line-height:1.35;margin-bottom:5px}
+.reason .module p{font-size:15px;line-height:1.6}
+.reason .history{font-size:13px!important;line-height:1.5;margin-top:5px!important}
+.reason .warning{padding:11px 13px}
+.reason .result{gap:10px}
+.reason .result div{padding:9px 11px;font-size:14px;line-height:1.4}
+.reason .result strong{font-size:18px;line-height:1.4}
+.reason .result small{font-size:12px}
+@media(min-width:1001px){
+ main{padding:12px 20px 10px;gap:10px}
+ header{gap:12px}h1{font-size:24px;line-height:1.25}.kicker{font-size:10px;margin-bottom:2px}header p{display:none}
+ .controls{padding:6px 12px;gap:14px}.choice{padding:4px 6px}.btn{padding:6px 12px}
+ .work{grid-template-columns:minmax(0,1.45fr) minmax(390px,1fr);gap:14px}
+ .section-head{padding:9px 15px}.under{padding:8px 13px}.bottom{padding-top:7px}.conclusion{font-size:13px;line-height:1.45}.model-note{line-height:1.4}
+}
+/* 较低的宽屏保留放大后的字级，进一步收紧外围留白。 */
+@media(min-width:1001px) and (max-height:760px){
+ main{padding:8px 14px;gap:7px}header .kicker{display:none}h1{font-size:22px}.tag{padding:3px 10px}
+ .controls{padding:4px 9px;gap:10px}.choice{padding:3px 5px}.section-head{padding:7px 12px}
+ .reason{padding:12px 16px;gap:5px}.reason h2{font-size:19px}.reason .module{padding-top:6px}.reason .module h3{font-size:16px;margin-bottom:4px}.reason .module p{font-size:14px;line-height:1.55}.reason .history{font-size:12px!important;margin-top:4px!important}.reason .warning{padding:9px 11px}.reason .result div{padding:7px 9px}.reason .result strong{font-size:17px}
+ .counter{padding:6px 10px;gap:2px}.counter em{font-size:16px}#countA,#countB{font-size:22px}.under{padding:6px 11px}.bottom{padding-top:5px}
+}
+@media(max-width:1000px){.reason{display:flex}.reason .module p{font-size:15px}.counter-row{gap:18px}}
+@media(max-width:560px){.counter-row{gap:12px}.counter{padding:8px 5px}.counter strong{font-size:15px}.counter em{font-size:16px}#countA,#countB{font-size:21px}.reason{padding:16px;gap:9px}.reason .module h3{font-size:16px}.reason .module p{font-size:14px}}
+</style>
+</head>
+<body><main>
+<header><div><div class="kicker">PHYSICS LAB / 静电感应</div><h1>导体接地，与手触摸</h1><p>近端由带电体的位置决定 · 接地点只改变电子进出的路径</p></div><span class="tag">高中物理 · 定性模型</span></header>
+<section class="controls" aria-label="实验操作">
+<fieldset><legend>带电体 C</legend><label class="choice"><input type="radio" name="charge" value="positive">正电荷</label><label class="choice"><input type="radio" name="charge" value="negative">负电荷</label><label class="choice"><input type="radio" name="charge" value="neutral" checked>不带电</label></fieldset>
+<fieldset><legend>导体操作</legend><label class="choice"><input type="radio" name="connection" value="none" checked>不接地</label><label class="choice"><input type="radio" name="connection" value="groundA">A 端接地</label><label class="choice"><input type="radio" name="connection" value="groundB">B 端接地</label><label class="choice"><input type="radio" name="connection" value="handA">手触摸 A</label><label class="choice"><input type="radio" name="connection" value="handB">手触摸 B</label></fieldset><button class="btn" id="reset">重置实验</button>
+</section>
+<div class="work">
+<section class="experiment" aria-labelledby="experimentTitle"><div class="section-head"><h2 id="experimentTitle">实验观察</h2><span class="status" id="animationStatus" aria-live="polite">平衡状态 · 导体中性</span></div><div class="canvas-wrap"><canvas id="scene" role="img" aria-label="带电体 C 位于导体左侧，A 为靠近 C 的一端，B 为另一端。红色正电荷固定，蓝色电子可以移动。"></canvas></div><div class="under"><div class="counter-row"><div class="counter"><strong>A（近端）</strong><span id="countA">+12 / −12</span><em id="netA" class="netneutral">净电荷 0</em></div><div class="counter"><strong>B</strong><span id="countB">+12 / −12</span><em id="netB" class="netneutral">净电荷 0</em></div></div><div class="legend"><span><i class="dot">+</i>固定正电荷</span><span><i class="dot blue">−</i>可移动电子</span><span>数量为等量电荷份额示意</span></div></div></section>
+<aside class="reason" aria-label="实时物理推理"><h2>跟着现象，逐步推理</h2><section class="module"><h3><span>01</span>当前条件</h3><p id="conditions" class="condition"></p></section><section class="module"><h3><span>02</span>谁是近端，谁是远端？</h3><p id="nearFar"></p></section><section class="module"><h3><span>03</span>电子怎样移动？</h3><p id="analysis"></p><p class="history" id="history"></p></section><section class="module warning"><h3>易错提醒</h3><p><strong>A 始终靠近 C，与接地位置无关。</strong>接地后，把导体与大地视作一个整体，远端为大地。<strong>正电荷不会移动，移动的只有电子。</strong></p></section><section class="module"><h3><span>04</span><span id="resultTitle">平衡后的结果</span></h3><div class="result"><div>A（近端）<strong id="resultA"></strong><small id="explainA"></small></div><div>B<strong id="resultB"></strong><small id="explainB"></small></div></div></section></aside>
+</div>
+<footer class="bottom"><div class="conclusion" id="conclusion"></div><div class="model-note">课本定性示意：接地后的 B 端按电中性处理，非真实表面电荷密度计算。手触摸默认人体有效连通大地；C 不与导体接触。</div></footer>
+</main>
+<script>
+'use strict';
+(() => {
+ // 教学离散模型：每段有 12 份固定正电荷；仅电子参与重新分布。
+ // grounding 保存断开瞬间的净电荷，防止“断地后移走 C”错误恢复中性。
+ const POS=12, BASE=24, POLAR=6, DURATION=1900;
+ const $=id=>document.getElementById(id), canvas=$('scene'),ctx=canvas.getContext('2d');
+ const names={none:'不接地',groundA:'A 端接地',groundB:'B 端接地',handA:'手触摸 A',handB:'手触摸 B'};
+ const chargeNames={positive:'带正电',negative:'带负电',neutral:'不带电'};
+ let charge='neutral',connection='none',total=BASE,electrons=[],moving=[],pending=null,started=0,width=800,height=400,g,serial=0,lastFlow='';
+ const signOf=c=>c==='positive'?1:c==='negative'?-1:0;
+ // 接地：A 留异种电荷，B 中性。不接地：总电荷守恒，并保留历史。
+ function equilibrium(c,op,n){const sign=signOf(c);if(op!=='none')return {A:POS+sign*POLAR,B:POS,total:BASE+sign*POLAR};const bias=sign*(POLAR-Math.abs(n-BASE)/2),A=Math.round(n/2+bias);return {A,B:n-A,total:n};}
+ let settled={A:12,B:12,total:24},target={...settled};
+ function netLabel(n){return n===POS?'不带净电荷':n>POS?'带负电':'带正电';}
+ function resultText(id,n){$(id).textContent=netLabel(n);$(id).className=n>POS?'netnegative':n<POS?'netpositive':'netneutral';}
+ function updateCounters(count){for(const side of ['A','B']){const n=count[side],net=POS-n;$('count'+side).textContent='+12 / −'+n;const el=$('net'+side);el.textContent='净电荷 '+(net>0?'+':'')+net;el.className=net<0?'netnegative':net>0?'netpositive':'netneutral';}}
+ function updateReason(oldTotal){const connected=connection!=='none',sgn=signOf(charge),net=BASE-target.total;
+ $('conditions').textContent='C '+chargeNames[charge]+' · '+names[connection];
+ $('nearFar').textContent=({
+  none:'近端、远端由导体相对带电体 C 的位置决定，和接地位置无关：靠近带电体 C 的 A 是近端，远离 C 的 B 是远端。导体独立，没有和大地连通。',
+  groundA:'近端、远端由导体相对带电体 C 的位置决定，和接地位置无关：靠近带电体 C 的 A 仍然是近端；导体和大地连成整体，远端变为大地，不再是 B。',
+  groundB:'近端、远端由导体相对带电体 C 的位置决定，和接地位置无关：靠近带电体 C 的 A 仍然是近端；导体和大地连成整体，远端变为大地，不再是 B。',
+  handA:'手触摸等效于接地。近端、远端由导体相对带电体 C 的位置决定，和触摸位置无关：靠近带电体 C 的 A 仍然是近端；导体通过人体连通大地，远端变为大地，不再是 B。',
+  handB:'手触摸等效于接地。近端、远端由导体相对带电体 C 的位置决定，和触摸位置无关：靠近带电体 C 的 A 仍然是近端；导体通过人体连通大地，远端变为大地，不再是 B。'
+ })[connection];
+ let analysis;if(connected){analysis=sgn>0?'C 吸引电子：电子从大地流向导体。A 保留负感应电荷；B 原先的正净电荷被补入的电子中和。':sgn<0?'C 排斥电子：导体的电子流向大地。A 缺少电子而带正电；B 原先多余的电子流走，恢复电中性。':'C 不带电，感应消失。原有净电荷经大地补入或流出电子而消除，A、B 均恢复电中性。';}else if(!sgn){analysis=net===0?'C 不带电，导体总电荷为零；A、B 均电中性，无定向电子迁移。':'C 不带电，感应分离消失；接地已断开，净电荷保留。电子重新分布，A、B 均'+(net<0?'带负电。':'带正电。');}else{analysis=sgn>0?'C 吸引电子向 A 聚集：A 电子较多，B 电子较少。':'C 排斥电子向 B 移动：A 电子较少，B 电子较多。';analysis+=net===0?'两端感应出等量异种电荷，总电荷为零。':'导体曾接地，净电荷保留，不能套用“初始中性”的结论。';}
+ $('analysis').textContent=analysis;
+ $('history').textContent=net===0?'导体总净电荷为 0（电荷份额）。':(connected?'接地平衡后':'断开接地后保留')+'：导体总净电荷 '+(net>0?'+':'')+net+' 份。';
+ resultText('resultA',target.A);resultText('resultB',target.B);$('explainA').textContent=target.A===POS?'电子与固定正电荷等量':target.A>POS?'电子有剩余':'电子有缺少';$('explainB').textContent=target.B===POS?'电子与固定正电荷等量':target.B>POS?'电子有剩余':'电子有缺少';
+ $('resultTitle').textContent=moving.length?'迁移完成后的结果':'平衡后的结果';
+ $('conclusion').innerHTML=connected?'<b>接地位置不决定近端。</b>A 仍为近端；手触摸任意一端与接地等效，B 按电中性处理。':net===0?(sgn?'<b>不接地：只分离，不增减。</b>中性导体两端感应出等量异种电荷，只有电子移动。':'<b>先选择 C 的电性，再切换接地方式。</b>观察电子从哪里来、向哪里去。'):'<b>断地在先，移走 C 在后：导体保留净电荷。</b>重置实验可恢复初始中性状态。';
+ }
+ function particle(side,index){return {id:++serial,side,index};}
+ // 按端匹配静止粒子，其余粒子在两端或导体/大地之间连续运动；不移动任何红点。
+ function plan(next){const keep=[],surplus=[],missing=[];for(const side of ['A','B']){const arr=electrons.filter(e=>e.side===side).sort((a,b)=>a.index-b.index);for(let i=0;i<Math.max(arr.length,next[side]);i++){if(i<arr.length&&i<next[side])keep.push({...arr[i],index:i});else if(i<arr.length)surplus.push(arr[i]);else missing.push({side,index:i});}}
+ const transfers=[];while(surplus.length&&missing.length){const from=surplus.pop(),to=missing.shift();transfers.push({electron:{...from,...to},from:{...from},to,type:'inside'});}for(const to of missing)transfers.push({electron:particle(to.side,to.index),from:{side:'earth'},to,type:'in'});for(const from of surplus)transfers.push({electron:from,from:{...from},to:{side:'earth'},type:'out'});
+ electrons=keep;moving=transfers;started=performance.now();lastFlow=transfers.some(t=>t.type==='in')?'电子：大地 → 导体':transfers.some(t=>t.type==='out')?'电子：导体 → 大地':transfers.length?'电子在 A、B 之间重新分布':'只改变连接位置，无净电子交换';
+ if(!moving.length)finish();else $('animationStatus').textContent=lastFlow+' · 迁移中';
+ updateCounters(settled);setBusy(moving.length>0);
+ }
+ function setBusy(busy){document.querySelectorAll('input[type=radio]').forEach(el=>el.disabled=busy);}
+ function finish(){electrons.push(...moving.filter(t=>t.type!=='out').map(t=>t.electron));moving=[];settled={...target};updateCounters(settled);setBusy(false);$('animationStatus').textContent='平衡状态 · '+(BASE-target.total===0?'总净电荷为 0':'导体保留净电荷');$('resultTitle').textContent='平衡后的结果';if(pending){const p=pending;pending=null;change(p.kind,p.value);}}
+ function change(kind,value){if(moving.length){pending={kind,value};return;}const previousConnection=connection,oldTotal=total;if(kind==='charge')charge=value;else connection=value;target=equilibrium(charge,connection,total);total=target.total;
+ // 断开接地仍用原接触路径完成上一动画；控件动画期间禁用，避免路径跳变。
+ if(previousConnection!=='none'&&connection==='none')lastFlow='接地已断开，导体总电荷守恒';plan(target);updateReason(oldTotal);}
+ function reset(){pending=null;charge='neutral';connection='none';total=BASE;moving=[];electrons=[];serial=0;target=settled={A:12,B:12,total:24};for(const side of ['A','B'])for(let i=0;i<12;i++)electrons.push(particle(side,i));for(const name of ['charge','connection'])document.querySelectorAll('input[name='+name+']').forEach(el=>el.checked=el.value===(name==='charge'?'neutral':'none'));setBusy(false);updateCounters(settled);updateReason(BASE);$('animationStatus').textContent='平衡状态 · 导体中性';}
+ function resize(){const box=canvas.getBoundingClientRect();width=box.width;height=box.height;const dpr=window.devicePixelRatio||1;canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);g={x:width*.31,y:height*.28,w:width*.64,h:Math.min(126,height*.32),cx:width*.13,cy:height*.28+Math.min(126,height*.32)/2,r:Math.min(34,width*.06),earth:height*.88};}
+ function txt(s,x,y,color='#3e5c6b',size=14,align='center',weight=400){ctx.font=weight+' '+size+'px system-ui,"Microsoft YaHei",sans-serif';ctx.fillStyle=color;ctx.textAlign=align;ctx.textBaseline='middle';ctx.fillText(s,x,y);}
+ function line(points,color='#79919c',thick=2,dash=[]){ctx.beginPath();ctx.lineWidth=thick;ctx.strokeStyle=color;ctx.setLineDash(dash);points.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.stroke();ctx.setLineDash([]);}
+ function dot(x,y,positive=false,alpha=1){const radius=width<500?4.5:7;ctx.globalAlpha=alpha;ctx.beginPath();ctx.arc(x,y,radius,0,Math.PI*2);ctx.fillStyle=positive?'#c4524c':'#326cce';ctx.fill();txt(positive?'+':'−',x,y+.3,'white',width<500?8:11);ctx.globalAlpha=1;}
+ function slot(side,index,positive=false){const start=g.x+(side==='B'?g.w/2:0),half=g.w/2,col=index%4,row=Math.floor(index/4);return {x:start+half*(.16+col*.215)+(positive?-6:6),y:g.y+g.h*(.16+row*.16)+(positive?-3:4)};}
+ function touch(){return {x:g.x+g.w*(connection.endsWith('A')?.21:.79),y:g.y+g.h};}
+ function earthPoint(){const t=touch();return {x:t.x,y:g.earth-7};}
+ function route(t){if(t.type==='inside'){const f=slot(t.from.side,t.from.index),to=slot(t.to.side,t.to.index);return [f,{x:f.x,y:g.y+g.h*.9},{x:to.x,y:g.y+g.h*.9},to];}const end=t.type==='in'?slot(t.to.side,t.to.index):slot(t.from.side,t.from.index),touchP=touch(),earth=earthPoint(),path=[earth,{x:touchP.x,y:g.y+g.h*.9},{x:end.x,y:g.y+g.h*.9},end];return t.type==='in'?path:path.reverse();}
+ function along(points,t){const lengths=[];let sum=0;for(let i=1;i<points.length;i++){const l=Math.hypot(points[i].x-points[i-1].x,points[i].y-points[i-1].y);lengths.push(l);sum+=l;}let d=t*sum;for(let i=0;i<lengths.length;i++){if(d<=lengths[i]||i===lengths.length-1){const p=lengths[i]?Math.min(1,d/lengths[i]):1;return {x:points[i].x+(points[i+1].x-points[i].x)*p,y:points[i].y+(points[i+1].y-points[i].y)*p};}d-=lengths[i];}return points[points.length-1];}
+ function arrow(a,b,color='#326cce'){line([a,b],color,2);const angle=Math.atan2(b.y-a.y,b.x-a.x),r=6;line([{x:b.x-r*Math.cos(angle-.5),y:b.y-r*Math.sin(angle-.5)},b,{x:b.x-r*Math.cos(angle+.5),y:b.y-r*Math.sin(angle+.5)}],color,2);}
+ function hand(t){const k=width<500?.65:1;ctx.save();ctx.translate(t.x,t.y+2);ctx.scale(k,k);ctx.beginPath();ctx.moveTo(-8,55);ctx.lineTo(-23,30);ctx.quadraticCurveTo(-25,21,-18,23);ctx.lineTo(-8,34);ctx.lineTo(-8,6);ctx.quadraticCurveTo(-8,-2,-2,0);ctx.quadraticCurveTo(1,1,1,7);ctx.lineTo(1,23);ctx.quadraticCurveTo(8,18,11,25);ctx.quadraticCurveTo(18,20,21,29);ctx.quadraticCurveTo(28,28,28,37);ctx.lineTo(25,55);ctx.closePath();ctx.fillStyle='#f4ddc5';ctx.fill();ctx.strokeStyle='#b38c67';ctx.lineWidth=2;ctx.stroke();ctx.restore();}
+ function draw(now){if(!g)return;ctx.clearRect(0,0,width,height);const compact=width<500,fs=compact?11:14,t=touch(),sgn=signOf(charge);
+ txt('带电体 C',g.cx,g.cy-g.r-25,'#18323e',compact?12:16,'center',650);ctx.beginPath();ctx.arc(g.cx,g.cy,g.r,0,Math.PI*2);ctx.fillStyle=sgn>0?'#fff1ef':sgn<0?'#ecf3ff':'#eff3f5';ctx.fill();ctx.lineWidth=2;ctx.strokeStyle=sgn>0?'#c4524c':sgn<0?'#326cce':'#9cadb5';ctx.stroke();txt(sgn>0?'+':sgn<0?'−':'0',g.cx,g.cy,sgn>0?'#c4524c':sgn<0?'#326cce':'#718692',compact?25:36,'center',500);txt(chargeNames[charge],g.cx,g.cy+g.r+23,'#546b78',fs);
+ // 枕形导体与中分线。红点位置只与几何尺寸相关，不随操作变化。
+ ctx.beginPath();ctx.roundRect(g.x,g.y,g.w,g.h,g.h/2);ctx.fillStyle='#f1f6f8';ctx.fill();ctx.strokeStyle='#9cb4c0';ctx.lineWidth=2;ctx.stroke();line([{x:g.x+g.w/2,y:g.y+7},{x:g.x+g.w/2,y:g.y+g.h-7}],'#bdcdd4',1,[4,5]);
+ txt('A（近端）',g.x+g.w*.25,g.y-25,'#18323e',compact?13:18,'center',650);txt(connection==='none'?'B（远端）':'B',g.x+g.w*.75,g.y-25,'#18323e',compact?13:18,'center',650);
+ for(const side of ['A','B'])for(let i=0;i<POS;i++){const p=slot(side,i,true);dot(p.x,p.y,true);}
+ if(connection!=='none'){const isHand=connection.startsWith('hand'),handHeight=compact?37:58;line([{x:t.x,y:t.y},{x:t.x,y:g.earth}],'#647d89',2.5);if(isHand)hand(t);for(let i=0;i<3;i++)line([{x:t.x-15+i*5,y:g.earth+i*6},{x:t.x+15-i*5,y:g.earth+i*6}],'#647d89',2);txt(isHand?'手触摸 '+(connection.endsWith('A')?'A':'B'):'接地 '+(connection.endsWith('A')?'A':'B'),t.x+(t.x>width*.65?-28:28),Math.min(g.earth-22,t.y+handHeight+13),'#546b78',fs,t.x>width*.65?'right':'left');txt('大地（整体远端）',t.x,g.earth+29,'#546b78',compact?10:13);}
+ for(const e of electrons){const p=slot(e.side,e.index);dot(p.x,p.y);}
+ if(moving.length){let allDone=true;moving.forEach((m,i)=>{const raw=(now-started-i*55)/DURATION,p=Math.max(0,Math.min(1,raw)),ease=p*p*(3-2*p),path=route(m);if(raw<1)allDone=false;const pos=along(path,ease);if(m.type!=='out'||p<1)dot(pos.x,pos.y,false,m.type==='in'&&p===0?0:1);if(p>.2&&p<.75&&i===0){const from=along(path,Math.max(0,ease-.06)),to=along(path,Math.min(1,ease+.06));arrow(from,to);}});if(allDone)finish();}
+ const labelY=g.y+g.h+24;if(connection==='none'){txt('导体内部电子可以自由移动',g.x+g.w/2,labelY,'#546b78',fs);}
+ if(moving.length)txt(lastFlow,width*.51,height*.12,'#326cce',compact?11:15,'center',550);else if(connection==='none')txt('未与大地交换电荷',g.x+g.w/2,g.earth,'#7a8e99',fs);
+ requestAnimationFrame(draw);
+ }
+ document.querySelectorAll('input[name=charge]').forEach(input=>input.addEventListener('change',()=>change('charge',input.value)));document.querySelectorAll('input[name=connection]').forEach(input=>input.addEventListener('change',()=>change('connection',input.value)));$('reset').addEventListener('click',reset);
+ new ResizeObserver(resize).observe(canvas);reset();resize();requestAnimationFrame(draw);
+})();
+</script></body></html>
